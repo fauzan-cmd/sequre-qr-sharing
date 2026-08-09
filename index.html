@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure QR Prototype</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Secure QR Information Sharing</h1>
+    <p>Enter a message, use a password, encrypt it, and generate a QR code.</p>
+
+    <label for="plainText">Secret message</label>
+    <textarea id="plainText" placeholder="Type your message here"></textarea>
+
+    <label for="keyInput">Password / Key</label>
+    <input id="keyInput" type="password" placeholder="Enter a secret password">
+
+    <div class="buttons">
+      <button id="encryptBtn" type="button">Encrypt & Generate QR</button>
+      <button id="decryptBtn" type="button">Decrypt</button>
+    </div>
+
+    <label for="cipherText">Ciphertext</label>
+    <textarea id="cipherText" placeholder="Paste ciphertext here to decrypt"></textarea>
+
+    <label for="decryptedText">Decrypted message</label>
+    <textarea id="decryptedText" readonly></textarea>
+
+    <div class="qr-box">
+      <h3>Generated QR Code</h3>
+      <div id="qrcode" class="qr-container"></div>
+    </div>
+  </div>
+
+  <script src="encryption.js"></script>
+  <script src="qr_logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
